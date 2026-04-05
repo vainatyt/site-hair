@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StyleHome — выезд парикмахера на дом. Профессиональные мастера, стерильные инструменты и выезд в удобное время.">
+  <title>StyleHome — Салон красоты у вас дома</title>
+  <style>
+    :root {
+      --color-primary: #6C5CE7;
+      --color-secondary: #F4F6F8;
+      --color-accent: #00B894;
+      --color-text: #2D3436;
+      --color-bg: #FFFFFF;
+      --color-selected-bg: #F5F3FF;
+      --shadow-card: 0 4px 16px rgba(0,0,0,0.06);
+      --radius-btn: 10px;
+      --radius-card: 12px;
+      --transition: 0.15s ease;
+      --font-main: system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-main);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-main);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: var(--color-text);
+    }
+    h1 { font-size: 26px; }
+    h2 { font-size: 24px; }
+    h3 { font-size: 22px; }
+    p { margin-bottom: 16px; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    section { padding: 40px 0; }
+    section:nth-of-type(even) { background-color: var(--color-secondary); }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-btn);
+      padding: 14px 20px;
+      font-family: var(--font-main);
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: opacity var(--transition), transform var(--transition);
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); opacity: 0.95; }
+
+    .card {
+      background: var(--color-bg);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 14px;
+      transition: transform var(--transition);
+    }
+
+    /* Header & Nav */
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: var(--color-bg);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      z-index: 100;
+    }
+    .nav-container {
+      display: flex; justify-content: space-between; align-items: center; height: 60px;
+    }
+    .logo { font-family: var(--font-main); font-weight: 600; font-size: 20px; color: var(--color-primary); text-decoration: none; }
+    .nav-links { display: none; list-style: none; gap: 24px; margin: 0; padding: 0; }
+    .nav-links a { text-decoration: none; color: var(--color-text); font-weight: 500; font-size: 15px; transition: color var(--transition); }
+    .nav-links a:hover { color: var(--color-primary); }
+    .burger { display: block; background: none; border: none; cursor: pointer; padding: 8px; }
+    .burger span { display: block; width: 24px; height: 2px; background: var(--color-text); margin: 5px 0; transition: 0.3s; }
+
+    .nav-links.active {
+      display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0;
+      background: var(--color-bg); padding: 24px 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      gap: 16px; align-items: center;
+    }
+
+    /* Hero */
+    #hero { text-align: center; padding: 100px 0 48px; }
+    #hero p { margin: 0 auto 24px; max-width: 600px; }
+
+    /* Advantages */
+    .advantages-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .adv-item { display: flex; align-items: flex-start; gap: 12px; }
+    .adv-icon { width: 24px; height: 24px; background-color: var(--color-accent); border-radius: 50%; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; }
+    .adv-icon svg { width: 14px; height: 14px; fill: #FFFFFF; }
+
+    /* Booking */
+    .booking-steps { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+    .step h3 { font-size: 20px; margin-bottom: 12px; }
+    .step-options { display: flex; flex-wrap: wrap; gap: 10px; }
+    .option-btn {
+      padding: 12px 16px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--color-secondary);
+      cursor: pointer;
+      font-family: var(--font-main);
+      font-size: 14px;
+      transition: all var(--transition);
+      color: var(--color-text);
+      font-weight: 400;
+    }
+    .option-btn:hover { background: #EAECEF; }
+    .option-btn.selected {
+      border: 2px solid var(--color-primary);
+      background: var(--color-selected-bg);
+      font-weight: 500;
+    }
+    .booking-summary { margin-top: 24px; text-align: center; }
+
+    /* Reviews */
+    .reviews-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .review-card { font-style: normal; }
+    .review-text { margin-bottom: 12px; line-height: 1.5; }
+    .stars { color: var(--color-accent); margin-bottom: 8px; font-size: 16px; letter-spacing: 2px; }
+    .review-author { font-weight: 600; color: var(--color-primary); font-size: 14px; display: block; }
+
+    /* CTA */
+    #cta { text-align: center; }
+    #cta p { max-width: 600px; margin: 0 auto 24px; }
+
+    /* Footer */
+    footer { text-align: center; padding: 32px 0; background: var(--color-secondary); font-size: 14px; color: #666; }
+
+    /* Animation */
+    .animate-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+    .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+    /* Media Queries */
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .burger { display: none; }
+      .advantages-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 56px 0; }
+    }
+
+    @media (min-width: 1024px) {
+      .advantages-grid { grid-template-columns: repeat(4, 1fr); }
+      .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+      .booking-steps { flex-direction: row; }
+      .step { flex: 1; }
+      section { padding: 72px 0; }
+      h1 { font-size: 26px; }
+      h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">StyleHome</a>
+      <button class="burger" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="#advantages">Преимущества</a></li>
+        <li><a href="#booking">Бронирование</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="animate-on-scroll">
+      <div class="container">
+        <h1>Салон красоты у вас дома</h1>
+        <p>Профессиональные мастера, стерильные инструменты и выезд в удобное время. Мы привезём всё необходимое, вам останется только расслабиться.</p>
+        <a href="#booking" class="btn">Заказать мастера</a>
+      </div>
+    </section>
+
+    <section id="advantages">
+      <div class="container">
+        <h2 class="animate-on-scroll">Почему выбирают нас</h2>
+        <div class="advantages-grid">
+          <div class="card adv-item animate-on-scroll">
+            <div class="adv-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+            </div>
+            <div><strong>Безопасность</strong><br>Проверенные специалисты с дипломами и страховкой.</div>
+          </div>
+          <div class="card adv-item animate-on-scroll">
+            <div class="adv-icon">
+              <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+            </div>
+            <div><strong>Точность времени</strong><br>Мастер приедет точно в срок, без задержек.</div>
+          </div>
+          <div class="card adv-item animate-on-scroll">
+            <div class="adv-icon">
+              <svg viewBox="0 0 24 24"><path d="M17 16h-2V8h2c1.1 0 2-.9 2-2V4h-2V2h-6v2H9v2c0 1.1.9 2 2 2h2v8h-2c-1.1 0-2 .9-2 2v2h2v2h6v-2h2v-2c0-1.1-.9-2-2-2z"/></svg>
+            </div>
+            <div><strong>Стерильность</strong><br>Инструменты проходят многоступенчатую обработку.</div>
+          </div>
+          <div class="card adv-item animate-on-scroll">
+            <div class="adv-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div><strong>Мобильность</strong><br>Выезд в любую точку города в комфортный час.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="container">
+        <h2 class="animate-on-scroll">Бронирование за 3 шага</h2>
+        <div class="booking-steps animate-on-scroll">
+          <div class="card step">
+            <h3>1. Выберите мастера</h3>
+            <div class="step-options" data-step="1">
+              <button class="option-btn">Анна</button>
+              <button class="option-btn">Дмитрий</button>
+              <button class="option-btn">Мария</button>
+            </div>
+          </div>
+          <div class="card step">
+            <h3>2. Дата и время</h3>
+            <div class="step-options" data-step="2">
+              <button class="option-btn">Завтра, 10:00</button>
+              <button class="option-btn">Завтра, 14:00</button>
+              <button class="option-btn">Послезавтра, 18:00</button>
+            </div>
+          </div>
+          <div class="card step">
+            <h3>3. Услуга</h3>
+            <div class="step-options" data-step="3">
+              <button class="option-btn">Стрижка</button>
+              <button class="option-btn">Укладка</button>
+              <button class="option-btn">Окрашивание</button>
+            </div>
+          </div>
+        </div>
+        <div class="booking-summary animate-on-scroll">
+          <button id="submit-booking" class="btn">Подтвердить заказ</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <h2 class="animate-on-scroll">Отзывы клиентов</h2>
+        <div class="reviews-grid">
+          <blockquote class="card review-card animate-on-scroll">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">«Наконец-то я могу сделать укладку перед важным созвоном, не тратя час на дорогу. Мастер приехал вовремя, инструменты свои, результат отличный!»</p>
+            <cite class="review-author">Елена, 32 года, маркетолог</cite>
+          </blockquote>
+          <blockquote class="card review-card animate-on-scroll">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">«Удобно, быстро и без лишней суеты. Дмитрий сделал идеальную стрижку бороды прямо в гостиной. Буду заказывать регулярно.»</p>
+            <cite class="review-author">Алексей, 41 год, предприниматель</cite>
+          </blockquote>
+          <blockquote class="card review-card animate-on-scroll">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">«Для меня выезд на дом — настоящее спасение. Вежливый мастер, всё чисто и аккуратно. Очень рекомендую!»</p>
+            <cite class="review-author">Ольга Петровна, 58 лет, пенсионерка</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="container animate-on-scroll">
+        <h2>Готовы преобразиться?</h2>
+        <p>Забронируйте выезд мастера прямо сейчас и наслаждайтесь качеством премиум-салона у себя дома.</p>
+        <a href="#booking" class="btn">Заказать мастера</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 StyleHome. Все права защищены.
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const burger = document.querySelector('.burger');
+    const navLinks = document.querySelector('.nav-links');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    burger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const spans = burger.querySelectorAll('span');
+      if (navLinks.classList.contains('active')) {
+        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+      } else {
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+      }
+    });
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        const spans = burger.querySelectorAll('span');
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+      });
+    });
+
+    // Smooth Scroll Enhancement
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          const headerOffset = 60;
+          const elementPosition = targetEl.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+          window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Intersection Observer for Animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -40px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+    // Booking Step Selection
+    document.querySelectorAll('.step-options').forEach(group => {
+      group.addEventListener('click', (e) => {
+        if (e.target.classList.contains('option-btn')) {
+          group.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+          e.target.classList.add('selected');
+        }
+      });
+    });
+
+    document.getElementById('submit-booking').addEventListener('click', () => {
+      const selected = document.querySelectorAll('.option-btn.selected');
+      if (selected.length < 3) {
+        alert('Пожалуйста, выберите мастера, время и услугу.');
+        return;
+      }
+      alert('Ваша заявка принята! Мастер свяжется с вами для подтверждения.');
+    });
+  </script>
+</body>
+</html>
